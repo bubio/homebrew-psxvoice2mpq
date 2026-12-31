@@ -1,6 +1,6 @@
 cask "psxvoice2mpq" do
-  version "1.0.2"
-  sha256 "0144a9a2538f8f2060bb69956f51a46eb94c4fa94955a26115cb821ef787df9d"
+  version "1.1.0"
+  sha256 "007af0a327eaf9c14e4f715d8babb9608c1dba75d96b5685583766977333515e"
 
   url "https://github.com/bubio/PSXVoice2MPQ/releases/download/v#{version}/PSXVoice2MPQ-macOS-universal.dmg"
   name "PSXVoice2MPQ"
@@ -12,11 +12,13 @@ cask "psxvoice2mpq" do
     strategy :github_latest
   end
 
+  depends_on macos: :monterey
+
   app "PSXVoice2MPQ.app"
 
   zap trash: [
     "~/Library/Application Support/com.github.bubio.PSXVoice2MPQ",
-    "~/Library/Preferences/com.github.bubio.PSXVoice2MPQ.plist",
     "~/Library/Caches/com.github.bubio.PSXVoice2MPQ",
+    "~/Library/Preferences/com.github.bubio.PSXVoice2MPQ.plist",
   ]
 end
